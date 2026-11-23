@@ -9,6 +9,7 @@
       "Guid" : "5B880134-5915-43C2-AE4E-83A334A0D891",
       "Name" : "visor",
       "Space" : -1,
+      "Enable Progress Bars" : false,
       "HotKey Characters Ignoring Modifiers" : "´",
       "HotKey Modifier Flags" : 524288
     }
