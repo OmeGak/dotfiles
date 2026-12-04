@@ -1,5 +1,1 @@
 PATH="$BREWDIR/opt/make/libexec/gnubin:$PATH"
-PKG_CONFIG_PATH="$BREWDIR/opt/openssl@4/lib/pkgconfig:$PKG_CONFIG_PATH"
-LD_LIBRARY_PATH="$BREWDIR/opt/openssl@4/lib:$LD_LIBRARY_PATH"
-LIBRARY_PATH="$BREWDIR/opt/openssl@4/lib:$LIBRARY_PATH"
-CPATH="$BREWDIR/opt/openssl@4/include:$CPATH"
