@@ -154,6 +154,16 @@ defaults write -g ApplePressAndHoldEnabled -bool true
 defaults write -g KeyRepeat -int 2
 defaults write -g InitialKeyRepeat -int 25
 
+# Map Caps Lock to Escape on the built-in keyboard (as done via System Settings →
+# Keyboard → Modifier Keys). The key is per keyboard: <vendor>-<product>-0, and
+# the built-in one is 0-0-0. The values are 0x700000039 (Caps Lock) and
+# 0x700000029 (Escape), written in decimal.
+defaults -currentHost write -g com.apple.keyboard.modifiermapping.0-0-0 -array \
+  '<dict>
+    <key>HIDKeyboardModifierMappingSrc</key><integer>30064771129</integer>
+    <key>HIDKeyboardModifierMappingDst</key><integer>30064771113</integer>
+  </dict>'
+
 # Adjust keyboard brightness in low light
 sudo defaults write /Library/Preferences/com.apple.iokit.AmbientLightSensor "Automatic Keyboard Enabled" -bool true
 sudo defaults write /Library/Preferences/com.apple.iokit.AmbientLightSensor "Keyboard Dim Time" -int 30
