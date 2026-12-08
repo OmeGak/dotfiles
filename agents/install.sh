@@ -7,8 +7,10 @@ for plugin in "$DOT"/agents/dotagents/herdr/plugins/*/; do
 done
 
 # Link the shared Claude setup (skills, rules, settings) from dotagents; it
-# writes Claude Code's managed settings as root when they change
-if sudoplz -r "Claude Code's managed settings"; then
+# writes Claude Code's managed settings as root when they change, so root
+# is asked for only then
+if "$DOT/agents/dotagents/dotagents" install laptop --check ||
+  sudoplz -r "Claude Code's managed settings"; then
   try prun "Installing dotagents" "$DOT/agents/dotagents/dotagents" install laptop
 fi
 
