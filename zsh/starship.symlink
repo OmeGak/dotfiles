@@ -1,3 +1,7 @@
+# Cold git status (after wake, a new fsmonitor daemon, submodules) can
+# exceed the 500 ms default and drop the module with a warning
+command_timeout = 1000
+
 [character]
 success_symbol = "[∴](bold green)"
 error_symbol = "[∴](bold red)"
