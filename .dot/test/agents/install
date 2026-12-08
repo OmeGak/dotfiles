@@ -1,0 +1,110 @@
+#!/usr/bin/env bash
+# Tests the agents topic's notification check against fakes first on the
+# PATH: brew finds agentbox when FAKE_APP is set, codesign gives FAKE_CDHASH,
+# terminal-notifier posts unless FAKE_DENIED is set, and each records its
+# call. Plain bash, no runner: each `it` is a test, each `expect_*` an
+# assertion, the exit code is the result.
+
+set -u
+repo=$(cd "$(dirname "$0")/../../.." && pwd)
+failed=0
+
+# -- Fixtures -----------------------------------------------------------------
+
+tmp=$(mktemp -d "${TMPDIR:-/tmp}/agents-install-test.XXXXXX")
+mkdir -p "${tmp}/bin" "${tmp}/prefix/agentbox.app"
+
+fake() {
+  printf '#!/usr/bin/env bash\n%s\n' "$2" > "${tmp}/bin/$1"
+  chmod +x "${tmp}/bin/$1"
+}
+# The other steps of the installer do nothing here
+fake try 'exit 0'
+fake sudoplz 'exit 1'
+fake brew '[[ -n ${FAKE_APP:-} ]] && echo "${FAKE_APP}"'
+# As the real one, it gives the hash only at the fourth verbosity
+fake codesign '[[ " $* " == *" --verbose=4 "* ]] && echo "CDHash=${FAKE_CDHASH}" 1>&2'
+fake terminal-notifier 'echo posted >> "${CALLS}"; [[ -z ${FAKE_DENIED:-} ]]'
+fake open 'echo "opened $1" >> "${CALLS}"'
+
+run_install() {
+  : > "${tmp}/calls"
+  DOT="${repo}" XDG_STATE_HOME="${tmp}/state" CALLS="${tmp}/calls" \
+    PATH="${tmp}/bin:${repo}/.dot/dot/bin:/usr/bin:/bin" \
+    "${repo}/agents/install.sh" > "${tmp}/out" 2>&1
+  code=$?
+  out=$(cat "${tmp}/out")
+  calls=$(cat "${tmp}/calls")
+}
+
+state() {
+  cat "${tmp}/state/peon-ping/notifier-cdhash" 2>/dev/null
+}
+
+# -- Assertions ---------------------------------------------------------------
+
+it() {
+  printf '%s\n' "- $1"
+}
+
+fail() {
+  printf '    FAIL: %s\n' "$1"
+  failed=1
+}
+
+expect_code() {
+  [[ ${code} -eq $1 ]] || fail "exit code ${code}, expected $1"
+}
+
+expect_output() {
+  [[ ${out} == *"$1"* ]] || fail "output lacks '$1':"$'\n'"${out}"
+}
+
+expect_calls() {
+  [[ ${calls} == "$1" ]] || fail "calls '${calls}', expected '$1'"
+}
+
+expect_state() {
+  [[ $(state) == "$1" ]] || fail "state '$(state)', expected '$1'"
+}
+
+# -- Tests --------------------------------------------------------------------
+
+export FAKE_APP="${tmp}/prefix" FAKE_CDHASH=aaa
+
+it "posts nothing without agentbox installed"
+FAKE_APP='' run_install
+expect_code 0
+expect_calls ""
+
+it "warns and opens the settings when agentbox can't post"
+FAKE_DENIED=1 run_install
+expect_code 0
+expect_output "Notifications are off for agentbox (peon-ping's banners)"
+expect_calls $'posted\nopened x-apple.systempreferences:com.apple.Notifications-Settings.extension'
+expect_state ""
+
+it "posts once and keeps the build's hash when agentbox can post"
+run_install
+expect_code 0
+expect_calls "posted"
+expect_state aaa
+
+it "posts nothing again for the same build"
+run_install
+expect_calls ""
+
+it "posts again for a new build"
+FAKE_CDHASH=bbb run_install
+expect_calls "posted"
+expect_state bbb
+
+it "posts on every run when the build's hash can't be read"
+rm -f "${tmp}/state/peon-ping/notifier-cdhash"
+FAKE_CDHASH='' run_install
+FAKE_CDHASH='' run_install
+expect_calls "posted"
+expect_state ""
+
+rm -rf "${tmp}"
+exit "${failed}"
