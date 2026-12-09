@@ -59,3 +59,22 @@
   style.textContent = `.main-nowPlayingBar-center .playback-bar :has(> .x-progressBar-sliderArea) { background: none; }`;
   document.head.appendChild(style);
 })();
+
+// seekSongKeybinds.js seeks on left/right through Mousetrap, which listens
+// on document: by then the track list has moved focus along the row's
+// cells. Seek here, in the capture phase, and stop the key before the
+// track list or Mousetrap sees it.
+(function arrowSeek() {
+  if (!window.Spicetify?.Player) return setTimeout(arrowSeek, 100);
+
+  const steps = { ArrowLeft: -5000, ArrowRight: 5000 };
+  window.addEventListener("keydown", (e) => {
+    const step = steps[e.key];
+    if (!step || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.target.closest?.("input, textarea, [contenteditable]")) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (step < 0) Spicetify.Player.skipBack(-step);
+    else Spicetify.Player.skipForward(step);
+  }, true);
+})();
