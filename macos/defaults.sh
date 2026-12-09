@@ -108,6 +108,10 @@ defaults write com.apple.digihub com.apple.digihub.dvd.video.appeared -dict acti
 # Automatically adjust brightness
 sudo defaults write /Library/Preferences/com.apple.iokit.AmbientLightSensor "Automatic Display Enabled" -bool true
 
+# Keep the Apple logo on the lid dark (MacBook Pro with PROLED XDR display).
+# Undo: sudo defaults delete com.apple.CoreBrightness LEBacklightMode
+sudo defaults write com.apple.CoreBrightness LEBacklightMode -int 0
+
 # Require password immediately after sleep or screen saver begins
 defaults write com.apple.screensaver askForPassword -int 1
 defaults write com.apple.screensaver askForPasswordDelay -int 5
