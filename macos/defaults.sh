@@ -11,7 +11,7 @@
 #   $ sudo opensnoop -n cfprefsd
 #
 # The original idea (and a couple settings) were grabbed from:
-#   https://github.com/mathiasbynens/dotfiles/blob/master/.osx
+#   https://github.com/mathiasbynens/dotfiles/blob/main/.macos
 
 sudoplz -k -r "the macOS defaults" || exit 1
 
@@ -24,12 +24,12 @@ sudoplz -k -r "the macOS defaults" || exit 1
 sudo scutil --set HostName "$(scutil --get LocalHostName)"
 
 # Set sleep delay on charger (-c) and on battery (-b) in minutes
-sudo pmset -c sleep 30
-sudo pmset -b sleep 10
+sudo pmset -c sleep 1
+sudo pmset -b sleep 1
 
 # Set display sleep delay in minutes
-sudo pmset -c displaysleep 10
-sudo pmset -b displaysleep 2
+sudo pmset -c displaysleep 60
+sudo pmset -b displaysleep 3
 
 # Slightly dim the display when on battery
 sudo pmset -b lessbright 1
@@ -48,28 +48,11 @@ defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode2 -bool true
 # Save to disk (not to iCloud) by default
 defaults write NSGlobalDomain NSDocumentSaveNewDocumentsToCloud -bool false
 
-# Automatically quit printer app once the print jobs complete
-defaults write com.apple.print.PrintingPrefs "Quit When Finished" -bool true
-
-# Disable the “Are you sure you want to open this application?” dialog
-defaults write com.apple.LaunchServices LSQuarantine -bool false
-
 # Disable "Resume" (automatic re-open) for native apps
 defaults write com.apple.systempreferences NSQuitAlwaysKeepsWindows -bool false
 
-# Disable automatic termination of inactive apps
-defaults write NSGlobalDomain NSDisableAutomaticTermination -bool true
-
-# Show the full report when an app crashes
-defaults write com.apple.CrashReporter DialogType -string "crashreport"
-
-# Disable smart quotes and dashes as they’re annoying when typing code
-defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool false
-defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled -bool false
-
-# Hide guest/other account
+# Hide the guest account
 sudo defaults write /Library/Preferences/com.apple.loginwindow GuestEnabled -bool false
-sudo defaults write /Library/Preferences/com.apple.loginwindow SHOWOTHERUSERS_MANAGED -bool false
 
 
 # -----------------------------------------------------------------------------
@@ -80,15 +63,14 @@ sudo defaults write /Library/Preferences/com.apple.loginwindow SHOWOTHERUSERS_MA
 # Undo: sudo defaults delete com.apple.CoreBrightness LEBacklightMode
 sudo defaults write com.apple.CoreBrightness LEBacklightMode -int 0
 
-# Configure Night Shift
+# Night Shift: on from sunset to sunrise. Turning it on or off by hand is left
+# to Control Center.
 # Hot config reload:
 #   sudo killall cfprefsd
 #   sudo killall corebrightnessd
 currentUserUID=$(dscl . -read /Users/"$(whoami)"/ GeneratedUID) # Get the GeneratedUID for the current user
 currentUserUID=$(echo $currentUserUID | cut -d' ' -f2) # Remove the "GeneratedUID: " part
 currentUserUID="CBUser-"$currentUserUID # Append the prefix
-sudo /usr/libexec/PlistBuddy -c "Set :${currentUserUID}:CBBlueReductionStatus:BlueReductionEnabled 1" \
-  private/var/root/Library/Preferences/com.apple.CoreBrightness.plist
 sudo /usr/libexec/PlistBuddy -c "Set :${currentUserUID}:CBBlueReductionStatus:BlueReductionMode 1" \
   private/var/root/Library/Preferences/com.apple.CoreBrightness.plist
 
@@ -97,9 +79,6 @@ defaults write com.apple.screencapture location -string "${HOME}/Desktop"
 
 # Save screenshots in PNG format (other options: BMP, GIF, JPG, PDF, TIFF)
 defaults write com.apple.screencapture type -string "png"
-
-# Disable shadow in screenshots
-defaults write com.apple.screencapture disable-shadow -bool true
 
 
 # -----------------------------------------------------------------------------
@@ -133,15 +112,16 @@ defaults -currentHost write -g com.apple.keyboard.modifiermapping.0-0-0 -array \
   </dict>'
 
 # Set language and text formats
-defaults write -g AppleLanguages -array "en-US" "es-ES" "fr-CH"
-defaults write -g AppleLocale -string "en_ES"
+defaults write -g AppleLanguages -array "en-US" "es-CH" "fr-CH"
+defaults write -g AppleLocale -string "en_US@rg=chzzzz"
 defaults write -g AppleMeasurementUnits -string "Centimeters"
 defaults write -g AppleMetricUnits -bool true
 
-# Configure spelling
-defaults write -g NSPreferredSpellServers -array '(en, Apple)' '(es, Apple)' '(fr, Apple)'
+# Spelling picks the language automatically: NSPreferredSpellServers stays unset
 
-# Disable auto-correct and the sort
+# Disable auto-correct, smart quotes and dashes
+defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool false
+defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled -bool false
 defaults write -g NSAutomaticSpellingCorrectionEnabled -bool false
 defaults write -g NSAutomaticCapitalizationEnabled -bool false
 defaults write -g NSAutomaticPeriodSubstitutionEnabled -bool false
@@ -172,7 +152,6 @@ defaults write -g NSAutomaticPeriodSubstitutionEnabled -bool false
 /usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:118:value:parameters:1 integer 42" ~/Library/Preferences/com.apple.symbolichotkeys.plist
 /usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:118:value:parameters:2 integer 1572864" ~/Library/Preferences/com.apple.symbolichotkeys.plist
 
-# Disable annoying/dangerous/unnecessary global Shortcuts
 # Shortcuts: Disable "Turn Dock Hiding On/Off"
 /usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:52:enabled false" ~/Library/Preferences/com.apple.symbolichotkeys.plist
 # Shortcuts: Disable "Change the way Tab moves focus"
@@ -192,7 +171,7 @@ defaults write -g NSAutomaticPeriodSubstitutionEnabled -bool false
 
 # Configure custom keyboard layout
 defaults write com.apple.HIToolbox AppleEnabledInputSources -array-add \
-  '<dict><key>InputSourceKind</key><string>Keyboard Layout</string><key>KeyboardLayout ID</key><integer>16383</integer><key>KeyboardLayout Name</key><string>US-ES International</string></dict>'
+  '<dict><key>InputSourceKind</key><string>Keyboard Layout</string><key>KeyboardLayout ID</key><integer>5591</integer><key>KeyboardLayout Name</key><string>US-ES International</string></dict>'
 defaults write com.apple.HIToolbox AppleCurrentKeyboardLayoutInputSourceID -string \
   'org.sil.ukelele.keyboardlayout.custom-keyboard.us-esinternational'
 
@@ -209,8 +188,8 @@ sudo defaults write /Library/Preferences/FeatureFlags/Domain/UIKit.plist emoji_e
 # Dock and spaces
 # -----------------------------------------------------------------------------
 
-# Set the icon size of Dock items to system defaults
-defaults write com.apple.dock tilesize -int 64
+# Set the icon size of Dock items
+defaults write com.apple.dock tilesize -int 75
 
 # Enable Dock magnification
 defaults write com.apple.dock magnification -int 1
@@ -239,10 +218,10 @@ defaults write com.apple.dock showMissionControlGestureEnabled -int 1
 # Disable the Launchpad gesture (pinch with thumb and three fingers)
 defaults write com.apple.dock showLaunchpadGestureEnabled -int 0
 
-# Display Download as folder and view as a fan
-# Other values for displays: 1 (Folder), 0 (Stack)
+# Display Downloads as a stack and view it as a fan
+# Other values for displayas: 1 (Folder), 0 (Stack)
 #                  showas: 1 (Fan), 2 (Grid),  3 (List), 0 (Automatic)
-/usr/libexec/PlistBuddy -c "Set persistent-others:0:tile-data:displayas 1" ~/Library/Preferences/com.apple.dock.plist
+/usr/libexec/PlistBuddy -c "Set persistent-others:0:tile-data:displayas 0" ~/Library/Preferences/com.apple.dock.plist
 /usr/libexec/PlistBuddy -c "Set persistent-others:0:tile-data:showas 1" ~/Library/Preferences/com.apple.dock.plist
 
 
@@ -286,25 +265,22 @@ defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
 /usr/libexec/PlistBuddy -c "Set :StandardViewSettings:IconViewSettings:textSize 12" ~/Library/Preferences/com.apple.finder.plist
 /usr/libexec/PlistBuddy -c "Set :StandardViewSettings:IconViewSettings:textSize 12" ~/Library/Preferences/com.apple.finder.plist
 
-# Enable snap-to-grid for icons on the desktop and in other icon views
-/usr/libexec/PlistBuddy -c "Set :DesktopViewSettings:IconViewSettings:arrangeBy grid" ~/Library/Preferences/com.apple.finder.plist
-/usr/libexec/PlistBuddy -c "Set :StandardViewSettings:IconViewSettings:arrangeBy grid" ~/Library/Preferences/com.apple.finder.plist
-/usr/libexec/PlistBuddy -c "Set :StandardViewSettings:IconViewSettings:arrangeBy grid" ~/Library/Preferences/com.apple.finder.plist
+# Arrange icons by kind on the desktop, and not at all in other icon views
+/usr/libexec/PlistBuddy -c "Set :DesktopViewSettings:IconViewSettings:arrangeBy kind" ~/Library/Preferences/com.apple.finder.plist
+/usr/libexec/PlistBuddy -c "Set :StandardViewSettings:IconViewSettings:arrangeBy none" ~/Library/Preferences/com.apple.finder.plist
+/usr/libexec/PlistBuddy -c "Set :StandardViewSettings:IconViewSettings:arrangeBy none" ~/Library/Preferences/com.apple.finder.plist
 
 # Use column view in all Finder windows by default
 # Four-letter codes for the other view modes: `icnv`, `Nlsv`, `clmv`, `Flwv`
 defaults write com.apple.finder FXPreferredViewStyle -string "clmv"
 
-# Sort files by kind in column view
-/usr/libexec/PlistBuddy -c "Set StandardViewOptions:ColumnViewOptions:ArrangeBy kipl" ~/Library/Preferences/com.apple.finder.plist
-
-# Show the ~/Library folder
-chflags nohidden ~/Library
+# Sort files by name in column view
+/usr/libexec/PlistBuddy -c "Set StandardViewOptions:ColumnViewOptions:ArrangeBy dnam" ~/Library/Preferences/com.apple.finder.plist
 
 # Expand the following File Info panes:
-# “General”, “Open with”, and “Sharing & Permissions”
+# “More Info”, “Open with”, and “Sharing & Permissions”
 defaults write com.apple.finder FXInfoPanesExpanded -dict \
-  General -bool true \
+  MetaData -bool true \
   OpenWith -bool true \
   Privileges -bool true
 
@@ -315,42 +291,41 @@ defaults write com.apple.finder ShowRecentTags -bool false
 /usr/libexec/PlistBuddy -c "Delete 'NSToolbar Configuration Browser':'TB Item Identifiers'" ~/Library/Preferences/com.apple.finder.plist
 /usr/libexec/PlistBuddy -c "Add 'NSToolbar Configuration Browser':'TB Item Identifiers' array" ~/Library/Preferences/com.apple.finder.plist
 /usr/libexec/PlistBuddy -c "Add 'NSToolbar Configuration Browser':'TB Item Identifiers':0 string com.apple.finder.BACK" ~/Library/Preferences/com.apple.finder.plist
-/usr/libexec/PlistBuddy -c "Add 'NSToolbar Configuration Browser':'TB Item Identifiers':1 string NSToolbarFlexibleSpaceItem" ~/Library/Preferences/com.apple.finder.plist
-/usr/libexec/PlistBuddy -c "Add 'NSToolbar Configuration Browser':'TB Item Identifiers':2 string com.apple.finder.SWCH" ~/Library/Preferences/com.apple.finder.plist
+/usr/libexec/PlistBuddy -c "Add 'NSToolbar Configuration Browser':'TB Item Identifiers':1 string com.apple.finder.SWCH" ~/Library/Preferences/com.apple.finder.plist
+/usr/libexec/PlistBuddy -c "Add 'NSToolbar Configuration Browser':'TB Item Identifiers':2 string NSToolbarSpaceItem" ~/Library/Preferences/com.apple.finder.plist
 /usr/libexec/PlistBuddy -c "Add 'NSToolbar Configuration Browser':'TB Item Identifiers':3 string com.apple.finder.ARNG" ~/Library/Preferences/com.apple.finder.plist
 /usr/libexec/PlistBuddy -c "Add 'NSToolbar Configuration Browser':'TB Item Identifiers':4 string com.apple.finder.NFLD" ~/Library/Preferences/com.apple.finder.plist
-/usr/libexec/PlistBuddy -c "Add 'NSToolbar Configuration Browser':'TB Item Identifiers':5 string NSToolbarFlexibleSpaceItem" ~/Library/Preferences/com.apple.finder.plist
-/usr/libexec/PlistBuddy -c "Add 'NSToolbar Configuration Browser':'TB Item Identifiers':6 string com.apple.finder.SRCH" ~/Library/Preferences/com.apple.finder.plist
+/usr/libexec/PlistBuddy -c "Add 'NSToolbar Configuration Browser':'TB Item Identifiers':5 string NSToolbarSpaceItem" ~/Library/Preferences/com.apple.finder.plist
+/usr/libexec/PlistBuddy -c "Add 'NSToolbar Configuration Browser':'TB Item Identifiers':6 string NSToolbarSpaceItem" ~/Library/Preferences/com.apple.finder.plist
+/usr/libexec/PlistBuddy -c "Add 'NSToolbar Configuration Browser':'TB Item Identifiers':7 string com.apple.finder.SRCH" ~/Library/Preferences/com.apple.finder.plist
 
 
 # -----------------------------------------------------------------------------
 # Spotlight
 # -----------------------------------------------------------------------------
 
-# Change indexing order and disable some search results
+# Change the order of search results and disable Spotlight suggestions
 defaults write com.apple.spotlight orderedItems -array \
   '{"enabled" = 1; "name" = "APPLICATIONS";}' \
-  '{"enabled" = 1; "name" = "SYSTEM_PREFS";}' \
-  '{"enabled" = 1; "name" = "MENU_DEFINITION";}' \
-  '{"enabled" = 1; "name" = "MENU_EXPRESSION";}' \
-  '{"enabled" = 1; "name" = "MENU_CONVERSION";}' \
-  '{"enabled" = 1; "name" = "CONTACT";}' \
-  '{"enabled" = 1; "name" = "DIRECTORIES";}' \
-  '{"enabled" = 1; "name" = "PDF";}' \
-  '{"enabled" = 1; "name" = "DOCUMENTS";}' \
-  '{"enabled" = 1; "name" = "IMAGES";}' \
-  '{"enabled" = 1; "name" = "MENU_OTHER";}' \
-  '{"enabled" = 1; "name" = "SOURCE";}' \
-  '{"enabled" = 1; "name" = "FONTS";}' \
   '{"enabled" = 0; "name" = "MENU_SPOTLIGHT_SUGGESTIONS";}' \
-  '{"enabled" = 0; "name" = "MENU_WEBSEARCH";}' \
-  '{"enabled" = 0; "name" = "PRESENTATIONS";}' \
-  '{"enabled" = 0; "name" = "SPREADSHEETS";}' \
-  '{"enabled" = 0; "name" = "MUSIC";}' \
-  '{"enabled" = 0; "name" = "MOVIES";}' \
-  '{"enabled" = 0; "name" = "MESSAGES";}' \
-  '{"enabled" = 0; "name" = "EVENT_TODO";}' \
-  '{"enabled" = 0; "name" = "BOOKMARKS";}'
+  '{"enabled" = 1; "name" = "MENU_CONVERSION";}' \
+  '{"enabled" = 1; "name" = "MENU_EXPRESSION";}' \
+  '{"enabled" = 1; "name" = "MENU_DEFINITION";}' \
+  '{"enabled" = 1; "name" = "SYSTEM_PREFS";}' \
+  '{"enabled" = 1; "name" = "DOCUMENTS";}' \
+  '{"enabled" = 1; "name" = "DIRECTORIES";}' \
+  '{"enabled" = 1; "name" = "PRESENTATIONS";}' \
+  '{"enabled" = 1; "name" = "SPREADSHEETS";}' \
+  '{"enabled" = 1; "name" = "PDF";}' \
+  '{"enabled" = 1; "name" = "MESSAGES";}' \
+  '{"enabled" = 1; "name" = "CONTACT";}' \
+  '{"enabled" = 1; "name" = "EVENT_TODO";}' \
+  '{"enabled" = 1; "name" = "IMAGES";}' \
+  '{"enabled" = 1; "name" = "BOOKMARKS";}' \
+  '{"enabled" = 1; "name" = "MUSIC";}' \
+  '{"enabled" = 1; "name" = "MOVIES";}' \
+  '{"enabled" = 1; "name" = "FONTS";}' \
+  '{"enabled" = 1; "name" = "MENU_OTHER";}'
 
 
 # -----------------------------------------------------------------------------
