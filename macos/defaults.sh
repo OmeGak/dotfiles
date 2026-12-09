@@ -75,6 +75,17 @@ defaults write -g NSQuitAlwaysKeepsWindows -bool false
 # Hide the guest account
 sudo defaults write /Library/Preferences/com.apple.loginwindow GuestEnabled -bool false
 
+# Silence the interface: no sound effects, no alert sound, no screen flash on alert
+defaults write -g com.apple.sound.uiaudio.enabled -int 0
+defaults write -g com.apple.sound.beep.volume -float 0
+defaults write -g com.apple.sound.beep.flash -int 0
+
+# Menu bar clock: 24-hour time, without the date or the day of the week
+# ShowDate: 0 (When space allows), 1 (Always), 2 (Never)
+defaults write com.apple.menuextra.clock Show24Hour -bool true
+defaults write com.apple.menuextra.clock ShowDate -int 2
+defaults write com.apple.menuextra.clock ShowDayOfWeek -bool false
+
 
 # -----------------------------------------------------------------------------
 # Screen
@@ -104,6 +115,9 @@ defaults write com.apple.screencapture type -string "png"
 
 # Trackpad: Set tracking speed
 defaults write -g com.apple.trackpad.scaling -float 0.875
+
+# Trackpad: Disable Force Click: a hard press acts as a normal click
+defaults write -g com.apple.trackpad.forceClick -bool false
 
 # Make sure "natural" scrolling is enabled
 defaults write -g com.apple.swipescrolldirection -bool true
@@ -136,12 +150,15 @@ defaults write -g AppleMetricUnits -bool true
 
 # Spelling picks the language automatically: NSPreferredSpellServers stays unset
 
-# Disable auto-correct, smart quotes and dashes
+# Disable auto-correct, smart quotes and dashes, and text predictions
 defaults write -g NSAutomaticQuoteSubstitutionEnabled -bool false
 defaults write -g NSAutomaticDashSubstitutionEnabled -bool false
 defaults write -g NSAutomaticSpellingCorrectionEnabled -bool false
 defaults write -g NSAutomaticCapitalizationEnabled -bool false
 defaults write -g NSAutomaticPeriodSubstitutionEnabled -bool false
+defaults write -g NSAutomaticTextCompletionEnabled -bool false
+defaults write -g NSAutomaticInlinePredictionEnabled -bool false
+defaults write -g WebAutomaticSpellingCorrectionEnabled -bool false
 
 # Shortcuts: write one through cfprefsd, whole: hotkey <id> <true|false> <char> <keycode> <modifiers>
 # A disabled one keeps its key so turning it back on in System Settings restores it.
@@ -190,11 +207,15 @@ defaults write com.apple.HIToolbox AppleEnabledInputSources -array \
 defaults write com.apple.HIToolbox AppleCurrentKeyboardLayoutInputSourceID -string \
   'org.sil.ukelele.keyboardlayout.custom-keyboard.us-esinternational'
 
+# Make the Globe (fn) key do nothing
+# Other values: 1 (Change Input Source), 2 (Show Emoji & Symbols), 3 (Start Dictation)
+defaults write com.apple.HIToolbox AppleFnUsageType -int 0
+
 # Disable emoji suggestions
 sudo defaults write /Library/Preferences/FeatureFlags/Domain/UIKit.plist emoji_enhancements -dict-add Enabled -bool NO
 
 # -----------------------------------------------------------------------------
-# Dock and spaces
+# Dock, spaces and windows
 # -----------------------------------------------------------------------------
 
 # Set the icon size of Dock items
@@ -216,8 +237,17 @@ defaults write com.apple.dock show-process-indicators -bool true
 # Don’t automatically rearrange Spaces based on most recent use
 defaults write com.apple.dock mru-spaces -bool false
 
+# No margins between tiled windows
+defaults write com.apple.WindowManager EnableTiledWindowMargins -bool false
+
 # Automatically hide and show the Dock
 defaults write com.apple.dock autohide -bool true
+
+# Don't show recent applications in the Dock
+defaults write com.apple.dock show-recents -bool false
+
+# Hot corners: no action in the bottom-right one (Quick Note by default)
+defaults write com.apple.dock wvous-br-corner -int 1
 
 # Enable App Exposé, show desktop and Mission Control gestures
 defaults write com.apple.dock showAppExposeGestureEnabled -bool true
@@ -252,8 +282,12 @@ defaults write com.apple.finder ShowRemovableMediaOnDesktop -bool false
 # Show all filename extensions
 defaults write -g AppleShowAllExtensions -bool true
 
-# Keep folders on top
+# Keep folders on top, in windows and on the desktop
 defaults write com.apple.finder _FXSortFoldersFirst -bool true
+defaults write com.apple.finder _FXSortFoldersFirstOnDesktop -bool true
+
+# Show the path bar
+defaults write com.apple.finder ShowPathbar -bool true
 
 # When performing a search, search the current folder by default
 defaults write com.apple.finder FXDefaultSearchScope -string "SCcf"
@@ -282,6 +316,7 @@ plist_set "${finder}" :FK_StandardViewSettings:IconViewSettings:arrangeBy string
 # Use column view in all Finder windows by default
 # Four-letter codes for the other view modes: `icnv`, `Nlsv`, `clmv`, `Flwv`
 defaults write com.apple.finder FXPreferredViewStyle -string "clmv"
+defaults write com.apple.finder FXPreferredSearchViewStyle -string "clmv"
 
 # Sort files by name in column view
 plist_set "${finder}" :StandardViewOptions:ColumnViewOptions:ArrangeBy string dnam
@@ -338,7 +373,7 @@ defaults write com.apple.spotlight orderedItems -array \
 # -----------------------------------------------------------------------------
 
 sudo killall cfprefsd corebrightnessd
-for app in "Dock" "Finder"; do
+for app in "ControlCenter" "Dock" "Finder"; do
   killall "${app}" > /dev/null 2>&1
 done
 
