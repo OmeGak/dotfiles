@@ -2,16 +2,16 @@
   "Profiles" : [
     {
       "Has Hotkey" : 1,
-      "HotKey Key Code" : 50,
-      "Rewritable" : true,
+      "Title Components" : 2,
       "Window Type" : 1,
-      "HotKey Window Dock Click Action" : 2,
+      "Rewritable" : true,
+      "HotKey Modifier Flags" : 524288,
+      "HotKey Key Code" : 50,
       "Guid" : "5B880134-5915-43C2-AE4E-83A334A0D891",
       "Name" : "visor",
       "Space" : -1,
-      "Enable Progress Bars" : false,
       "HotKey Characters Ignoring Modifiers" : "´",
-      "HotKey Modifier Flags" : 524288
+      "HotKey Window Dock Click Action" : 2
     }
   ]
 }
