@@ -12,7 +12,7 @@ mas 450527929   # djay Pro
 mas 1351639930  # Gifski
 mas 6744745027  # quickgif
 mas 6445813049  # Spark Desktop
-mas 1291898086  # Toggl Track
+mas 1276493162  # reMarkable desktop
 
 # Essentials
 cask backblaze
@@ -38,8 +38,9 @@ cask zotero
 
 # Games
 cask steam
-cask minecraft
-cask openemu
+cask prismlauncher
+# Upstream OpenEmu ships only x86: this is its Apple Silicon port
+cask openemu-silicon/openemu-silicon/openemu-silicon
 cask slippi-dolphin
 
 # Misc
@@ -50,11 +51,6 @@ cask losslesscut
 cask obs
 cask qlvideo
 cask rectangle
-cask sbarex-qlmarkdown
-cask the-tagger
+cask qlmarkdown
 cask the-unarchiver
 cask ukelele
-
-# Drivers
-cask xbox360-controller-driver-unofficial
-cask logitech-unifying
