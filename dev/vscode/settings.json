@@ -2439,7 +2439,6 @@
     "gitlens.views.worktrees.files.layout": "list",
     "gitlens.views.worktrees.showBranchComparison": "branch",
     "inlineChat.enableV2": true,
-    "latex-workshop.view.pdf.viewer": "tab",
     "lineJumper.linesToJump": 5,
     "liveshare.focusBehavior": "prompt",
     "liveshare.guestApprovalRequired": true,
@@ -2523,12 +2522,6 @@
     "todo-tree.tree.scanMode": "workspace only",
     "todo-tree.tree.showBadges": false,
     "todo-tree.tree.showCountsInTree": true,
-    "vs-kubernetes": {
-        "disable-linters": [
-            "resource-limits"
-        ]
-    },
-    "vscode-kubernetes.kubectl-path-mac": "/usr/local/bin/kubectl",
     "vscodeWorkspaceSwitcher.paths": [
         "~/Code",
         "~/Documents/Dendron"
