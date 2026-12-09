@@ -1,0 +1,114 @@
+#!/usr/bin/env bash
+# Tests the nix topic's installer against fakes first on the PATH and a fake
+# store root: curl hands out an installer that records its arguments and
+# makes the store, sudoplz says no when FAKE_NOROOT is set, the store's nix
+# can't reach its daemon when FAKE_DAEMON_DOWN is set, diskutil finds no
+# store volume when FAKE_NO_VOLUME is set, and open records its call. Plain
+# bash, no runner: each `it` is a test, each `expect_*` an assertion, the
+# exit code is the result.
+
+set -u
+repo=$(cd "$(dirname "$0")/../../.." && pwd)
+failed=0
+
+# -- Fixtures -----------------------------------------------------------------
+
+tmp=$(mktemp -d "${TMPDIR:-/tmp}/nix-install-test.XXXXXX")
+root="${tmp}/nix"
+mkdir -p "${tmp}/bin"
+
+fake() {
+  printf '#!/usr/bin/env bash\n%s\n' "$2" > "${tmp}/bin/$1"
+  chmod +x "${tmp}/bin/$1"
+}
+fake sudoplz '[[ -z ${FAKE_NOROOT:-} ]]'
+fake prun 'shift; "$@"'
+fake open 'echo "opened $1" >> "${CALLS}"'
+fake diskutil '[[ -z ${FAKE_NO_VOLUME:-} ]]'
+# The installer records its arguments and makes a store the way the real one
+# leaves it: a receipt and the default profile's nix
+fake curl 'echo "echo \"installer \$*\" >> \"\${CALLS}\"; make-store"'
+fake make-store 'mkdir -p "${DOT_NIX_ROOT}/var/nix/profiles/default/bin"
+echo "{}" > "${DOT_NIX_ROOT}/receipt.json"
+printf "#!/usr/bin/env bash\n[[ -z \${FAKE_DAEMON_DOWN:-} ]]\n" > "${DOT_NIX_ROOT}/var/nix/profiles/default/bin/nix"
+chmod +x "${DOT_NIX_ROOT}/var/nix/profiles/default/bin/nix"'
+
+run_install() {
+  : > "${tmp}/calls"
+  DOT="${repo}" DOT_NIX_ROOT="${root}" CALLS="${tmp}/calls" \
+    PATH="${tmp}/bin:${repo}/.dot/dot/bin:/usr/bin:/bin" \
+    "${repo}/nix/install.sh" > "${tmp}/out" 2>&1
+  code=$?
+  out=$(cat "${tmp}/out")
+  calls=$(cat "${tmp}/calls")
+}
+
+# -- Assertions ---------------------------------------------------------------
+
+it() {
+  printf '%s\n' "- $1"
+}
+
+fail() {
+  printf '    FAIL: %s\n' "$1"
+  failed=1
+}
+
+expect_code() {
+  [[ ${code} -eq $1 ]] || fail "exit code ${code}, expected $1"
+}
+
+expect_output() {
+  [[ ${out} == *"$1"* ]] || fail "output lacks '$1':"$'\n'"${out}"
+}
+
+expect_calls() {
+  [[ ${calls} == "$1" ]] || fail "calls '${calls}', expected '$1'"
+}
+
+# -- Tests --------------------------------------------------------------------
+
+it "skips the install without root"
+FAKE_NOROOT=1 run_install
+expect_code 0
+expect_calls ""
+[[ -e ${root} ]] && fail "made a store without root"
+
+it "installs unattended when there is no store"
+run_install
+expect_code 0
+expect_calls "installer install --no-confirm"
+
+it "installs nothing again once the store is there"
+run_install
+expect_code 0
+expect_calls ""
+
+it "fails and opens the settings when the daemon can't be reached"
+FAKE_DAEMON_DOWN=1 run_install
+expect_code 1
+expect_output "macOS blocks Nix's daemons"
+expect_calls "opened x-apple.systempreferences:com.apple.LoginItems-Settings.extension"
+
+it "fails when the store's volume isn't mounted"
+rm -rf "${root:?}"/*
+run_install
+expect_code 1
+expect_output "macOS blocks Nix's daemons"
+expect_calls "opened x-apple.systempreferences:com.apple.LoginItems-Settings.extension"
+
+it "fails when a removed Nix left its files and the volume is gone too"
+FAKE_NO_VOLUME=1 run_install
+expect_code 1
+expect_output "Not installed: an old Nix's files are in the way"
+expect_calls ""
+
+it "leaves alone a Nix another installer put there"
+mkdir -p "${root}/store"
+run_install
+expect_code 0
+expect_output "Installed by another installer"
+expect_calls ""
+
+rm -rf "${tmp}"
+exit "${failed}"
