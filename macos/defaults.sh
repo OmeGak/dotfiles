@@ -20,8 +20,12 @@ sudoplz -k -r "the macOS defaults" || exit 1
 # General & UI/UX
 # -----------------------------------------------------------------------------
 
-# Pin the host name to the local one, so a network's DHCP can't rename the Mac
-sudo scutil --set HostName "$(scutil --get LocalHostName)"
+# Name the Mac: ComputerName for Sharing and AirDrop, LocalHostName for Bonjour
+# (oBook.local), HostName for the shell. A set HostName also keeps a network's
+# DHCP from renaming the Mac.
+sudo scutil --set ComputerName "oBook"
+sudo scutil --set LocalHostName "oBook"
+sudo scutil --set HostName "oBook"
 
 # Set sleep delay on charger (-c) and on battery (-b) in minutes
 sudo pmset -c sleep 1
