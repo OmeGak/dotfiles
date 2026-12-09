@@ -20,11 +20,6 @@ sudoplz -k -r "the macOS defaults" || exit 1
 # General & UI/UX
 # -----------------------------------------------------------------------------
 
-# Set computer name (as done via System Preferences → Sharing)
-#sudo scutil --set ComputerName "OmeBook"
-#sudo scutil --set LocalHostName "OmeBook"
-#sudo defaults write /Library/Preferences/SystemConfiguration/com.apple.smb.server NetBIOSName -string "OmeBook"
-
 # Pin the host name to the local one, so a network's DHCP can't rename the Mac
 sudo scutil --set HostName "$(scutil --get LocalHostName)"
 
@@ -38,22 +33,6 @@ sudo pmset -b displaysleep 2
 
 # Slightly dim the display when on battery
 sudo pmset -b lessbright 1
-
-# Menu bar: hide unwanted icons
-for domain in ~/Library/Preferences/ByHost/com.apple.systemuiserver.*; do
-  defaults write "${domain}" dontAutoLoad -array \
-    "/System/Library/CoreServices/Menu Extras/TextInput.menu" \
-    "/System/Library/CoreServices/Menu Extras/TimeMachine.menu" \
-    "/System/Library/CoreServices/Menu Extras/Volume.menu" \
-    "/System/Library/CoreServices/Menu Extras/User.menu"
-done
-
-# Menu bar: always show these icons
-defaults write com.apple.systemuiserver menuExtras -array \
-  "/System/Library/CoreServices/Menu Extras/Bluetooth.menu" \
-  "/System/Library/CoreServices/Menu Extras/AirPort.menu" \
-  "/System/Library/CoreServices/Menu Extras/Battery.menu" \
-  "/System/Library/CoreServices/Menu Extras/Clock.menu"
 
 # Set sidebar icon size to medium
 defaults write NSGlobalDomain NSTableViewDefaultSizeMode -int 2
@@ -81,8 +60,7 @@ defaults write com.apple.systempreferences NSQuitAlwaysKeepsWindows -bool false
 # Disable automatic termination of inactive apps
 defaults write NSGlobalDomain NSDisableAutomaticTermination -bool true
 
-# Disable/enable the crash reporter
-# defaults write com.apple.CrashReporter DialogType -string "none"
+# Show the full report when an app crashes
 defaults write com.apple.CrashReporter DialogType -string "crashreport"
 
 # Disable smart quotes and dashes as they’re annoying when typing code
@@ -93,28 +71,14 @@ defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled -bool false
 sudo defaults write /Library/Preferences/com.apple.loginwindow GuestEnabled -bool false
 sudo defaults write /Library/Preferences/com.apple.loginwindow SHOWOTHERUSERS_MANAGED -bool false
 
-# Disable autorun
-defaults write com.apple.digihub com.apple.digihub.blank.cd.appeared -dict action 1
-defaults write com.apple.digihub com.apple.digihub.cd.music.appeared -dict action 1
-defaults write com.apple.digihub com.apple.digihub.cd.picture.appeared -dict action 1
-defaults write com.apple.digihub com.apple.digihub.blank.dvd.appeared -dict action 1
-defaults write com.apple.digihub com.apple.digihub.dvd.video.appeared -dict action 1
-
 
 # -----------------------------------------------------------------------------
 # Screen
 # -----------------------------------------------------------------------------
 
-# Automatically adjust brightness
-sudo defaults write /Library/Preferences/com.apple.iokit.AmbientLightSensor "Automatic Display Enabled" -bool true
-
 # Keep the Apple logo on the lid dark (MacBook Pro with PROLED XDR display).
 # Undo: sudo defaults delete com.apple.CoreBrightness LEBacklightMode
 sudo defaults write com.apple.CoreBrightness LEBacklightMode -int 0
-
-# Require password immediately after sleep or screen saver begins
-defaults write com.apple.screensaver askForPassword -int 1
-defaults write com.apple.screensaver askForPasswordDelay -int 5
 
 # Configure Night Shift
 # Hot config reload:
@@ -168,18 +132,6 @@ defaults -currentHost write -g com.apple.keyboard.modifiermapping.0-0-0 -array \
     <key>HIDKeyboardModifierMappingDst</key><integer>30064771113</integer>
   </dict>'
 
-# Adjust keyboard brightness in low light
-sudo defaults write /Library/Preferences/com.apple.iokit.AmbientLightSensor "Automatic Keyboard Enabled" -bool true
-sudo defaults write /Library/Preferences/com.apple.iokit.AmbientLightSensor "Keyboard Dim Time" -int 30
-
-# Configure Control Strip (TouchBar)
-defaults write com.apple.controlstrip MiniCustomized \
-  '(com.apple.system.brightness, com.apple.system.volume, com.apple.system.mute, com.apple.system.media-play-pause)'
-defaults write com.apple.controlstrip FullCustomized \
-  '(com.apple.system.screencapture, NSTouchBarItemIdentifierFlexibleSpace, com.apple.system.group.brightness,
-    com.apple.system.group.keyboard-brightness, com.apple.system.group.media, com.apple.system.group.volume,
-    NSTouchBarItemIdentifierFlexibleSpace, com.apple.system.screen-lock)'
-
 # Set language and text formats
 defaults write -g AppleLanguages -array "en-US" "es-ES" "fr-CH"
 defaults write -g AppleLocale -string "en_ES"
@@ -193,11 +145,6 @@ defaults write -g NSPreferredSpellServers -array '(en, Apple)' '(es, Apple)' '(f
 defaults write -g NSAutomaticSpellingCorrectionEnabled -bool false
 defaults write -g NSAutomaticCapitalizationEnabled -bool false
 defaults write -g NSAutomaticPeriodSubstitutionEnabled -bool false
-
-# Stop/enable iTunes from responding to the keyboard media keys
-# (It's the only way to stop it from opening when no other media app is running)
-launchctl unload -w /System/Library/LaunchAgents/com.apple.rcd.plist 2> /dev/null
-# launchctl load -w /System/Library/LaunchAgents/com.apple.rcd.plist 2> /dev/null
 
 # Shortcuts: Move left a space with Cmd-Alt-[
 /usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:79:enabled true" ~/Library/Preferences/com.apple.symbolichotkeys.plist
@@ -239,9 +186,6 @@ launchctl unload -w /System/Library/LaunchAgents/com.apple.rcd.plist 2> /dev/nul
 # Shortcuts: Disable "Show Desktop"
 /usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:36:enabled false" ~/Library/Preferences/com.apple.symbolichotkeys.plist
 /usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:37:enabled false" ~/Library/Preferences/com.apple.symbolichotkeys.plist
-# Shortcuts: Disable "Show Dashboard"
-/usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:62:enabled false" ~/Library/Preferences/com.apple.symbolichotkeys.plist
-/usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:63:enabled false" ~/Library/Preferences/com.apple.symbolichotkeys.plist
 # Shortcuts: Disable accessibility shortcuts
 /usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:59:enabled false" ~/Library/Preferences/com.apple.symbolichotkeys.plist
 /usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:162:enabled false" ~/Library/Preferences/com.apple.symbolichotkeys.plist
@@ -262,7 +206,7 @@ defaults write com.apple.HIToolbox AppleCurrentKeyboardLayoutInputSourceID -stri
 sudo defaults write /Library/Preferences/FeatureFlags/Domain/UIKit.plist emoji_enhancements -dict-add Enabled -bool NO
 
 # -----------------------------------------------------------------------------
-# Dock, Dashboard, and spaces
+# Dock and spaces
 # -----------------------------------------------------------------------------
 
 # Set the icon size of Dock items to system defaults
@@ -354,12 +298,6 @@ defaults write com.apple.finder FXPreferredViewStyle -string "clmv"
 # Sort files by kind in column view
 /usr/libexec/PlistBuddy -c "Set StandardViewOptions:ColumnViewOptions:ArrangeBy kipl" ~/Library/Preferences/com.apple.finder.plist
 
-# Arrange by kind in Open/Save dialogs
-defaults write com.apple.finder FK_ArrangeBy -string "Kind"
-
-# Enable AirDrop over every interface, not only ethernet
-defaults write com.apple.NetworkBrowser BrowseAllInterfaces -bool true
-
 # Show the ~/Library folder
 chflags nohidden ~/Library
 
@@ -369,12 +307,6 @@ defaults write com.apple.finder FXInfoPanesExpanded -dict \
   General -bool true \
   OpenWith -bool true \
   Privileges -bool true
-
-# Sidebar: Show computer, removables and ejectables only
-/usr/libexec/PlistBuddy -c "Delete systemitems:VolumesList:0:Flags" ~/Library/Preferences/com.apple.sidebarlists.plist 2> /dev/null
-defaults write com.apple.sidebarlists systemitems -dict-add ShowRemovable -bool true
-defaults write com.apple.sidebarlists systemitems -dict-add ShowHardDisks -bool false
-defaults write com.apple.sidebarlists systemitems -dict-add ShowEjectables -bool true
 
 # Sidebar: Don't show tags
 defaults write com.apple.finder ShowRecentTags -bool false
@@ -392,77 +324,8 @@ defaults write com.apple.finder ShowRecentTags -bool false
 
 
 # -----------------------------------------------------------------------------
-# TotalFinder
-# -----------------------------------------------------------------------------
-
-# Dock: Show progress bar in the Dock
-defaults write com.binaryage.totalfinder TotalFinderShowDockProgressBar -bool true
-
-# Menus: Hide icon in menu bar
-defaults write com.binaryage.totalfinder TotalFinderShowStatusItem -bool false
-
-# Menus: Allow path copying from context menus
-defaults write com.binaryage.totalfinder TotalFinderCopyPathMenuEnabled -bool true
-
-# Visor: Enable
-defaults write com.binaryage.totalfinder TotalFinderVisorEnabled -bool true
-
-# Visor: Disable hide on ESC
-defaults write com.binaryage.totalfinder TotalFinderHideOnEscape -bool false
-
-# Visor: Set slide up animation
-defaults write com.binaryage.totalfinder TotalFinderUseFade -bool true
-defaults write com.binaryage.totalfinder TotalFinderUseSlide -bool true
-defaults write com.binaryage.totalfinder TotalFinderAnimationSpeed -float 0.3
-
-# Visor: Show on screen with mouse cursor
-defaults write com.binaryage.totalfinder TotalFinderScreen -int 0
-
-# Visor: Show on all spaces
-defaults write com.binaryage.totalfinder TotalFinderOnEverySpace -int 1
-
-# Visor: Disable show on top of Dock
-defaults write com.binaryage.totalfinder TotalFinderVisorOnDockLevel -bool false
-
-# Visor: Disable free form window
-defaults write com.binaryage.totalfinder TotalFinderVisorFreeForm -int 0
-
-# Browser: Automatically adjust width in column view
-defaults write com.binaryage.totalfinder TotalFinderColumnViewAutoWidthEnabled -bool false
-defaults write com.binaryage.totalfinder TotalFinderColumnViewAutoWidthMaxColumnWidthEnabled -int 1
-defaults write com.binaryage.totalfinder TotalFinderColumnViewAutoWidthMaxColumnWidth -int 250
-defaults write com.binaryage.totalfinder TotalFinderColumnViewAutoWidthMinColumnWidthEnabled -int 1
-defaults write com.binaryage.totalfinder TotalFinderColumnViewAutoWidthMinColumnWidth -int 200
-
-# Tabs: Use narrow tabs bar
-defaults write com.binaryage.totalfinder TotalFinderNarrowTabsBar -bool true
-
-# Tabs: Open tabs with previous location
-defaults write com.binaryage.totalfinder TotalFinderNewTabsWithCurrentTarget -bool true
-
-# Shortcuts: Set favorites
-/usr/libexec/PlistBuddy -c "Set TotalFinderShortcuts:ToggleVisor:Modifiers 524288" ~/Library/Preferences/com.binaryage.totalfinder.plist
-/usr/libexec/PlistBuddy -c "Set TotalFinderShortcuts:ToggleVisor:KeyCode 48" ~/Library/Preferences/com.binaryage.totalfinder.plist
-/usr/libexec/PlistBuddy -c "Set TotalFinderShortcuts:ShowSystemFiles:Modifiers 1179648" ~/Library/Preferences/com.binaryage.totalfinder.plist
-/usr/libexec/PlistBuddy -c "Set TotalFinderShortcuts:ShowSystemFiles:KeyCode 47" ~/Library/Preferences/com.binaryage.totalfinder.plist
-/usr/libexec/PlistBuddy -c "Set TotalFinderShortcuts:DualMode:Modifiers 1048576" ~/Library/Preferences/com.binaryage.totalfinder.plist
-/usr/libexec/PlistBuddy -c "Set TotalFinderShortcuts:DualMode:KeyCode 32" ~/Library/Preferences/com.binaryage.totalfinder.plist
-
-# Shortcuts: Disable unwanted
-/usr/libexec/PlistBuddy -c "Set TotalFinderShortcuts:PinVisor:Modifiers 0" ~/Library/Preferences/com.binaryage.totalfinder.plist
-/usr/libexec/PlistBuddy -c "Set TotalFinderShortcuts:PinVisor:KeyCode 0" ~/Library/Preferences/com.binaryage.totalfinder.plist
-/usr/libexec/PlistBuddy -c "Set TotalFinderShortcuts:NarrowTabsBar:Modifiers 0" ~/Library/Preferences/com.binaryage.totalfinder.plist
-/usr/libexec/PlistBuddy -c "Set TotalFinderShortcuts:NarrowTabsBar:KeyCode 0" ~/Library/Preferences/com.binaryage.totalfinder.plist
-
-
-# -----------------------------------------------------------------------------
 # Spotlight
 # -----------------------------------------------------------------------------
-
-# Disable Spotlight indexing for any volume that gets mounted and has not yet
-# been indexed before.
-# Use `sudo mdutil -i off "/Volumes/foo"` to stop indexing any volume.
-sudo defaults write /.Spotlight-V100/VolumeConfiguration Exclusions -array "/Volumes"
 
 # Change indexing order and disable some search results
 defaults write com.apple.spotlight orderedItems -array \
@@ -489,22 +352,12 @@ defaults write com.apple.spotlight orderedItems -array \
   '{"enabled" = 0; "name" = "EVENT_TODO";}' \
   '{"enabled" = 0; "name" = "BOOKMARKS";}'
 
-# Load new settings before rebuilding the index
-killall mds > /dev/null 2>&1
-
-# Make sure indexing is enabled for the main volume
-sudo mdutil -i on / > /dev/null
-
-# Rebuild the index from scratch (Uncomment if needed)
-# sudo mdutil -E / > /dev/null
-
 
 # -----------------------------------------------------------------------------
 # # Kill affected applications
 # -----------------------------------------------------------------------------
 
-for app in "Activity Monitor" "Calendar" "Contacts" "cfprefsd" \
-  "Dock" "Finder" "SystemUIServer" "TotalFinder"; do
+for app in "cfprefsd" "Dock" "Finder"; do
   killall "${app}" > /dev/null 2>&1
 done
 
