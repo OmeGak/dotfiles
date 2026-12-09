@@ -46,3 +46,16 @@
   new MutationObserver(tag).observe(document.body, { childList: true, subtree: true });
   tag();
 })();
+
+// Spotify 1.3.12 moved the progress bar's background colour onto a new
+// track element with only a hashed class, which Spicetify doesn't map so
+// playback-bar-waveform.js clears the wrong element and a grey box sits
+// behind the waveform. Clear the slider areas' parent instead, as
+// Konsl/spicetify-extensions#29 does.
+(function clearTrackBackground() {
+  if (!document.head) return setTimeout(clearTrackBackground, 100);
+
+  const style = document.createElement("style");
+  style.textContent = `.main-nowPlayingBar-center .playback-bar :has(> .x-progressBar-sliderArea) { background: none; }`;
+  document.head.appendChild(style);
+})();
