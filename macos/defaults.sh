@@ -56,18 +56,18 @@ sudo pmset -b displaysleep 3
 sudo pmset -b lessbright 1
 
 # Set sidebar icon size to medium
-defaults write NSGlobalDomain NSTableViewDefaultSizeMode -int 2
+defaults write -g NSTableViewDefaultSizeMode -int 2
 
 # Show scrollbars only when scrolling
 # Possible values: `WhenScrolling`, `Automatic` and `Always`
-defaults write NSGlobalDomain AppleShowScrollBars -string "WhenScrolling"
+defaults write -g AppleShowScrollBars -string "WhenScrolling"
 
 # Expand save panel by default
-defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode -bool true
-defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode2 -bool true
+defaults write -g NSNavPanelExpandedStateForSaveMode -bool true
+defaults write -g NSNavPanelExpandedStateForSaveMode2 -bool true
 
 # Save to disk (not to iCloud) by default
-defaults write NSGlobalDomain NSDocumentSaveNewDocumentsToCloud -bool false
+defaults write -g NSDocumentSaveNewDocumentsToCloud -bool false
 
 # Disable "Resume" (automatic re-open) for native apps
 defaults write -g NSQuitAlwaysKeepsWindows -bool false
@@ -87,11 +87,9 @@ sudo defaults write com.apple.CoreBrightness LEBacklightMode -int 0
 # Night Shift: on from sunset to sunrise. Turning it on or off by hand is left
 # to Control Center. The file is edited behind root's cfprefsd, which holds it
 # since the write above so both daemons restart at the end to read the edit.
-currentUserUID=$(dscl . -read /Users/"$(whoami)"/ GeneratedUID) # Get the GeneratedUID for the current user
-currentUserUID=$(echo $currentUserUID | cut -d' ' -f2) # Remove the "GeneratedUID: " part
-currentUserUID="CBUser-"$currentUserUID # Append the prefix
+cbUser="CBUser-$(dscl . -read "/Users/$(whoami)" GeneratedUID | awk '{print $2}')"
 plist_set sudo /private/var/root/Library/Preferences/com.apple.CoreBrightness.plist \
-  ":${currentUserUID}:CBBlueReductionStatus:BlueReductionMode" integer 1
+  ":${cbUser}:CBBlueReductionStatus:BlueReductionMode" integer 1
 
 # Save screenshots to the desktop
 defaults write com.apple.screencapture location -string "${HOME}/Desktop"
@@ -101,7 +99,7 @@ defaults write com.apple.screencapture type -string "png"
 
 
 # -----------------------------------------------------------------------------
-# Trackpad, mouse, keyboard, touchbar, etc.
+# Trackpad, mouse, keyboard, etc.
 # -----------------------------------------------------------------------------
 
 # Trackpad: Set tracking speed
@@ -139,54 +137,49 @@ defaults write -g AppleMetricUnits -bool true
 # Spelling picks the language automatically: NSPreferredSpellServers stays unset
 
 # Disable auto-correct, smart quotes and dashes
-defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool false
-defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled -bool false
+defaults write -g NSAutomaticQuoteSubstitutionEnabled -bool false
+defaults write -g NSAutomaticDashSubstitutionEnabled -bool false
 defaults write -g NSAutomaticSpellingCorrectionEnabled -bool false
 defaults write -g NSAutomaticCapitalizationEnabled -bool false
 defaults write -g NSAutomaticPeriodSubstitutionEnabled -bool false
 
+# Shortcuts: write one through cfprefsd, whole: hotkey <id> <true|false> <char> <keycode> <modifiers>
+# A disabled one keeps its key so turning it back on in System Settings restores it.
+hotkey() {
+  defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add "$1" \
+    "<dict><key>enabled</key><$2/><key>value</key><dict><key>parameters</key><array><integer>$3</integer><integer>$4</integer><integer>$5</integer></array><key>type</key><string>standard</string></dict></dict>"
+}
+
 # Shortcuts: Move left a space with Cmd-Alt-[
-/usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:79:enabled true" ~/Library/Preferences/com.apple.symbolichotkeys.plist
-/usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:79:value:parameters:0 integer 91" ~/Library/Preferences/com.apple.symbolichotkeys.plist
-/usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:79:value:parameters:1 integer 33" ~/Library/Preferences/com.apple.symbolichotkeys.plist
-/usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:79:value:parameters:2 integer 1572864" ~/Library/Preferences/com.apple.symbolichotkeys.plist
-/usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:80:enabled true" ~/Library/Preferences/com.apple.symbolichotkeys.plist
-/usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:80:value:parameters:0 integer 91" ~/Library/Preferences/com.apple.symbolichotkeys.plist
-/usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:80:value:parameters:1 integer 33" ~/Library/Preferences/com.apple.symbolichotkeys.plist
-/usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:80:value:parameters:2 integer 1703936" ~/Library/Preferences/com.apple.symbolichotkeys.plist
+hotkey 79 true 91 33 1572864
+hotkey 80 true 91 33 1703936
 
 # Shortcuts: Move right a space with Cmd-Alt-]
-/usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:81:enabled true" ~/Library/Preferences/com.apple.symbolichotkeys.plist
-/usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:81:value:parameters:0 integer 93" ~/Library/Preferences/com.apple.symbolichotkeys.plist
-/usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:81:value:parameters:1 integer 30" ~/Library/Preferences/com.apple.symbolichotkeys.plist
-/usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:81:value:parameters:2 integer 1572864" ~/Library/Preferences/com.apple.symbolichotkeys.plist
-/usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:82:enabled true" ~/Library/Preferences/com.apple.symbolichotkeys.plist
-/usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:82:value:parameters:0 integer 93" ~/Library/Preferences/com.apple.symbolichotkeys.plist
-/usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:82:value:parameters:1 integer 30" ~/Library/Preferences/com.apple.symbolichotkeys.plist
-/usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:82:value:parameters:2 integer 1703936" ~/Library/Preferences/com.apple.symbolichotkeys.plist
+hotkey 81 true 93 30 1572864
+hotkey 82 true 93 30 1703936
 
 # Shortcuts: Move to main space with Cmd-Alt-\
-/usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:118:enabled true" ~/Library/Preferences/com.apple.symbolichotkeys.plist
-/usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:118:value:parameters:0 integer 92" ~/Library/Preferences/com.apple.symbolichotkeys.plist
-/usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:118:value:parameters:1 integer 42" ~/Library/Preferences/com.apple.symbolichotkeys.plist
-/usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:118:value:parameters:2 integer 1572864" ~/Library/Preferences/com.apple.symbolichotkeys.plist
+hotkey 118 true 92 42 1572864
 
 # Shortcuts: Disable "Turn Dock Hiding On/Off"
-/usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:52:enabled false" ~/Library/Preferences/com.apple.symbolichotkeys.plist
+hotkey 52 false 100 2 1572864
 # Shortcuts: Disable "Change the way Tab moves focus"
-/usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:13:enabled false" ~/Library/Preferences/com.apple.symbolichotkeys.plist
+hotkey 13 false 65535 98 8650752
 # Shortcuts: Disable "Show Mission Control"
-/usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:32:enabled false" ~/Library/Preferences/com.apple.symbolichotkeys.plist
-/usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:34:enabled false" ~/Library/Preferences/com.apple.symbolichotkeys.plist
+hotkey 32 false 65535 126 8650752
+hotkey 34 false 65535 126 8781824
 # Shortcuts: Disable "Application windows"
-/usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:33:enabled false" ~/Library/Preferences/com.apple.symbolichotkeys.plist
-/usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:35:enabled false" ~/Library/Preferences/com.apple.symbolichotkeys.plist
+hotkey 33 false 65535 125 8650752
+hotkey 35 false 65535 125 8781824
 # Shortcuts: Disable "Show Desktop"
-/usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:36:enabled false" ~/Library/Preferences/com.apple.symbolichotkeys.plist
-/usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:37:enabled false" ~/Library/Preferences/com.apple.symbolichotkeys.plist
+hotkey 36 false 65535 103 8388608
+hotkey 37 false 65535 103 8519680
 # Shortcuts: Disable accessibility shortcuts
-/usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:59:enabled false" ~/Library/Preferences/com.apple.symbolichotkeys.plist
-/usr/libexec/PlistBuddy -c "Set AppleSymbolicHotKeys:162:enabled false" ~/Library/Preferences/com.apple.symbolichotkeys.plist
+hotkey 59 false 65535 96 9437184
+hotkey 162 false 65535 96 9961472
+
+# Apply the shortcuts now, without logging out
+/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
 
 # Use the custom keyboard layout as the only one: the whole list is written,
 # so the official layout goes and a rerun adds no copy
@@ -304,16 +297,9 @@ defaults write com.apple.finder FXInfoPanesExpanded -dict-add \
 defaults write com.apple.finder ShowRecentTags -bool false
 
 # Toolbar: Set a very minimal toolbar
-/usr/libexec/PlistBuddy -c "Delete 'NSToolbar Configuration Browser':'TB Item Identifiers'" ~/Library/Preferences/com.apple.finder.plist
-/usr/libexec/PlistBuddy -c "Add 'NSToolbar Configuration Browser':'TB Item Identifiers' array" ~/Library/Preferences/com.apple.finder.plist
-/usr/libexec/PlistBuddy -c "Add 'NSToolbar Configuration Browser':'TB Item Identifiers':0 string com.apple.finder.BACK" ~/Library/Preferences/com.apple.finder.plist
-/usr/libexec/PlistBuddy -c "Add 'NSToolbar Configuration Browser':'TB Item Identifiers':1 string com.apple.finder.SWCH" ~/Library/Preferences/com.apple.finder.plist
-/usr/libexec/PlistBuddy -c "Add 'NSToolbar Configuration Browser':'TB Item Identifiers':2 string NSToolbarSpaceItem" ~/Library/Preferences/com.apple.finder.plist
-/usr/libexec/PlistBuddy -c "Add 'NSToolbar Configuration Browser':'TB Item Identifiers':3 string com.apple.finder.ARNG" ~/Library/Preferences/com.apple.finder.plist
-/usr/libexec/PlistBuddy -c "Add 'NSToolbar Configuration Browser':'TB Item Identifiers':4 string com.apple.finder.NFLD" ~/Library/Preferences/com.apple.finder.plist
-/usr/libexec/PlistBuddy -c "Add 'NSToolbar Configuration Browser':'TB Item Identifiers':5 string NSToolbarSpaceItem" ~/Library/Preferences/com.apple.finder.plist
-/usr/libexec/PlistBuddy -c "Add 'NSToolbar Configuration Browser':'TB Item Identifiers':6 string NSToolbarSpaceItem" ~/Library/Preferences/com.apple.finder.plist
-/usr/libexec/PlistBuddy -c "Add 'NSToolbar Configuration Browser':'TB Item Identifiers':7 string com.apple.finder.SRCH" ~/Library/Preferences/com.apple.finder.plist
+defaults write com.apple.finder "NSToolbar Configuration Browser" -dict-add "TB Item Identifiers" \
+  '(com.apple.finder.BACK, com.apple.finder.SWCH, NSToolbarSpaceItem, com.apple.finder.ARNG,
+    com.apple.finder.NFLD, NSToolbarSpaceItem, NSToolbarSpaceItem, com.apple.finder.SRCH)'
 
 
 # -----------------------------------------------------------------------------
@@ -348,7 +334,7 @@ defaults write com.apple.spotlight orderedItems -array \
 
 
 # -----------------------------------------------------------------------------
-# # Kill affected applications
+# Kill affected applications
 # -----------------------------------------------------------------------------
 
 sudo killall cfprefsd corebrightnessd
