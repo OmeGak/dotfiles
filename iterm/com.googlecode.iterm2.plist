@@ -16,6 +16,8 @@
 	<integer>2</integer>
 	<key>AIVectorStore</key>
 	<integer>0</integer>
+	<key>AddTabButtonUsesCurrentProfile</key>
+	<true/>
 	<key>AdjustWindowForFontSizeChange</key>
 	<true/>
 	<key>AiMaxTokens</key>
@@ -29,6 +31,8 @@
 	<key>AllowClipboardAccess</key>
 	<true/>
 	<key>AllowDragOfTabIntoNewWindow</key>
+	<false/>
+	<key>AllowInteractiveSwipeBetweenTabs</key>
 	<false/>
 	<key>AnimateDimming</key>
 	<true/>
@@ -79,6 +83,8 @@
 	</data>
 	<key>CommandSelection</key>
 	<true/>
+	<key>CompactMinimalTabBarHeight</key>
+	<real>22</real>
 	<key>Control</key>
 	<integer>1</integer>
 	<key>ConvertItalicsToReverseVideoForTmux</key>
@@ -514,6 +520,8 @@
 	<string>No windows</string>
 	<key>Default Bookmark Guid</key>
 	<string>D6528504-0F93-4770-B2AA-7EAA4740C2EE</string>
+	<key>DefaultTabBarHeight</key>
+	<real>24</real>
 	<key>DimBackgroundWindows</key>
 	<false/>
 	<key>DimInactiveSplitPanes</key>
@@ -525,6 +533,8 @@
 	<key>DisallowCopyEmptyString</key>
 	<true/>
 	<key>DockIconTogglesWindow</key>
+	<true/>
+	<key>DrawBottomLineForHorizontalTabBar</key>
 	<true/>
 	<key>EnableAPIServer</key>
 	<true/>
@@ -608,7 +618,7 @@
 			<key>Text</key>
 			<string>Clear Scrollback Buffer</string>
 		</dict>
-		<key>0x4c-0x120000-0x25</key>
+		<key>0x4c-0x120000-0x25-0x1</key>
 		<dict>
 			<key>Action</key>
 			<integer>25</integer>
@@ -690,7 +700,7 @@ Restart Session</string>
 			<key>Text</key>
 			<string></string>
 		</dict>
-		<key>0xd-0x100000-0x24</key>
+		<key>0xd-0x100000-0x24-0x1</key>
 		<dict>
 			<key>Action</key>
 			<integer>25</integer>
@@ -885,6 +895,20 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 	<integer>2</integer>
 	<key>MaxVertically</key>
 	<false/>
+	<key>MinimalDeslectedColoredTabAlpha</key>
+	<real>0.5</real>
+	<key>MinimalSelectedTabUnderlineProminence</key>
+	<real>0.05000000074505806</real>
+	<key>MinimalSplitPaneDividerProminence</key>
+	<real>0.20000000298023224</real>
+	<key>MinimalTabStyleBackgroundColorDifference</key>
+	<real>0.05000000074505806</real>
+	<key>MinimalTabStyleOutlineStrength</key>
+	<real>0.0</real>
+	<key>MinimalTabStyleTreatLeftInsetAsPartOfFirstTab</key>
+	<false/>
+	<key>MinimalTextLegibilityAdjustment</key>
+	<real>1</real>
 	<key>NeverWarnAboutShortLivedSessions_5B880134-5915-43C2-AE4E-83A334A0D891</key>
 	<true/>
 	<key>NeverWarnAboutShortLivedSessions_D6528504-0F93-4770-B2AA-7EAA4740C2EE</key>
@@ -1204,7 +1228,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>9</string>
 				</dict>
-				<key>0xf700-0x240000-0x7e</key>
+				<key>0xf700-0x240000-0x7e-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -1224,7 +1248,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>[1;3A</string>
 				</dict>
-				<key>0xf701-0x240000-0x7d</key>
+				<key>0xf701-0x240000-0x7d-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -1244,7 +1268,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>[1;3B</string>
 				</dict>
-				<key>0xf702-0x240000-0x7b</key>
+				<key>0xf702-0x240000-0x7b-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -1264,7 +1288,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>0x1b 0x62</string>
 				</dict>
-				<key>0xf703-0x240000-0x7c</key>
+				<key>0xf703-0x240000-0x7c-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -1736,6 +1760,8 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 			<true/>
 			<key>Dynamic Profile Filename</key>
 			<string>/Users/ome/.dotfiles/iterm/profiles/ssh-danger.json</string>
+			<key>Enable Progress Bars</key>
+			<false/>
 			<key>Enable Triggers in Interactive Apps</key>
 			<false/>
 			<key>Flashing Bell</key>
@@ -1814,7 +1840,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>9</string>
 				</dict>
-				<key>0xf700-0x240000-0x7e</key>
+				<key>0xf700-0x240000-0x7e-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -1834,7 +1860,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>[1;3A</string>
 				</dict>
-				<key>0xf701-0x240000-0x7d</key>
+				<key>0xf701-0x240000-0x7d-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -1854,7 +1880,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>[1;3B</string>
 				</dict>
-				<key>0xf702-0x240000-0x7b</key>
+				<key>0xf702-0x240000-0x7b-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -1874,7 +1900,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>0x1b 0x62</string>
 				</dict>
-				<key>0xf703-0x240000-0x7c</key>
+				<key>0xf703-0x240000-0x7c-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -2348,6 +2374,8 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 			<string>/Users/ome/.dotfiles/iterm/profiles/ssh-danger-tmux.json</string>
 			<key>Dynamic Profile Parent Name</key>
 			<string>ssh-danger</string>
+			<key>Enable Progress Bars</key>
+			<false/>
 			<key>Enable Triggers in Interactive Apps</key>
 			<false/>
 			<key>Flashing Bell</key>
@@ -2426,7 +2454,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>9</string>
 				</dict>
-				<key>0xf700-0x240000-0x7e</key>
+				<key>0xf700-0x240000-0x7e-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -2446,7 +2474,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>[1;3A</string>
 				</dict>
-				<key>0xf701-0x240000-0x7d</key>
+				<key>0xf701-0x240000-0x7d-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -2466,7 +2494,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>[1;3B</string>
 				</dict>
-				<key>0xf702-0x240000-0x7b</key>
+				<key>0xf702-0x240000-0x7b-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -2486,7 +2514,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>0x1b 0x62</string>
 				</dict>
-				<key>0xf703-0x240000-0x7c</key>
+				<key>0xf703-0x240000-0x7c-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -2973,6 +3001,8 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 			<true/>
 			<key>Dynamic Profile Filename</key>
 			<string>/Users/ome/.dotfiles/iterm/profiles/ssh-info.json</string>
+			<key>Enable Progress Bars</key>
+			<false/>
 			<key>Enable Triggers in Interactive Apps</key>
 			<false/>
 			<key>Flashing Bell</key>
@@ -3051,7 +3081,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>9</string>
 				</dict>
-				<key>0xf700-0x240000-0x7e</key>
+				<key>0xf700-0x240000-0x7e-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -3071,7 +3101,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>[1;3A</string>
 				</dict>
-				<key>0xf701-0x240000-0x7d</key>
+				<key>0xf701-0x240000-0x7d-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -3091,7 +3121,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>[1;3B</string>
 				</dict>
-				<key>0xf702-0x240000-0x7b</key>
+				<key>0xf702-0x240000-0x7b-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -3111,7 +3141,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>0x1b 0x62</string>
 				</dict>
-				<key>0xf703-0x240000-0x7c</key>
+				<key>0xf703-0x240000-0x7c-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -3585,6 +3615,8 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 			<string>/Users/ome/.dotfiles/iterm/profiles/ssh-info-tmux.json</string>
 			<key>Dynamic Profile Parent Name</key>
 			<string>ssh-info</string>
+			<key>Enable Progress Bars</key>
+			<false/>
 			<key>Enable Triggers in Interactive Apps</key>
 			<false/>
 			<key>Flashing Bell</key>
@@ -3663,7 +3695,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>9</string>
 				</dict>
-				<key>0xf700-0x240000-0x7e</key>
+				<key>0xf700-0x240000-0x7e-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -3683,7 +3715,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>[1;3A</string>
 				</dict>
-				<key>0xf701-0x240000-0x7d</key>
+				<key>0xf701-0x240000-0x7d-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -3703,7 +3735,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>[1;3B</string>
 				</dict>
-				<key>0xf702-0x240000-0x7b</key>
+				<key>0xf702-0x240000-0x7b-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -3723,7 +3755,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>0x1b 0x62</string>
 				</dict>
-				<key>0xf703-0x240000-0x7c</key>
+				<key>0xf703-0x240000-0x7c-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -4210,6 +4242,8 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 			<true/>
 			<key>Dynamic Profile Filename</key>
 			<string>/Users/ome/.dotfiles/iterm/profiles/ssh-warning.json</string>
+			<key>Enable Progress Bars</key>
+			<false/>
 			<key>Enable Triggers in Interactive Apps</key>
 			<false/>
 			<key>Flashing Bell</key>
@@ -4288,7 +4322,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>9</string>
 				</dict>
-				<key>0xf700-0x240000-0x7e</key>
+				<key>0xf700-0x240000-0x7e-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -4308,7 +4342,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>[1;3A</string>
 				</dict>
-				<key>0xf701-0x240000-0x7d</key>
+				<key>0xf701-0x240000-0x7d-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -4328,7 +4362,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>[1;3B</string>
 				</dict>
-				<key>0xf702-0x240000-0x7b</key>
+				<key>0xf702-0x240000-0x7b-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -4348,7 +4382,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>0x1b 0x62</string>
 				</dict>
-				<key>0xf703-0x240000-0x7c</key>
+				<key>0xf703-0x240000-0x7c-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -4822,6 +4856,8 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 			<string>/Users/ome/.dotfiles/iterm/profiles/ssh-warning-tmux.json</string>
 			<key>Dynamic Profile Parent Name</key>
 			<string>ssh-warning</string>
+			<key>Enable Progress Bars</key>
+			<false/>
 			<key>Enable Triggers in Interactive Apps</key>
 			<false/>
 			<key>Flashing Bell</key>
@@ -4900,7 +4936,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>9</string>
 				</dict>
-				<key>0xf700-0x240000-0x7e</key>
+				<key>0xf700-0x240000-0x7e-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -4920,7 +4956,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>[1;3A</string>
 				</dict>
-				<key>0xf701-0x240000-0x7d</key>
+				<key>0xf701-0x240000-0x7d-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -4940,7 +4976,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>[1;3B</string>
 				</dict>
-				<key>0xf702-0x240000-0x7b</key>
+				<key>0xf702-0x240000-0x7b-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -4960,7 +4996,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>0x1b 0x62</string>
 				</dict>
-				<key>0xf703-0x240000-0x7c</key>
+				<key>0xf703-0x240000-0x7c-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -5439,6 +5475,8 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 			<true/>
 			<key>Dynamic Profile Filename</key>
 			<string>/Users/ome/.dotfiles/iterm/profiles/tmux.json</string>
+			<key>Enable Progress Bars</key>
+			<false/>
 			<key>Enable Triggers in Interactive Apps</key>
 			<false/>
 			<key>Flashing Bell</key>
@@ -5517,7 +5555,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>9</string>
 				</dict>
-				<key>0xf700-0x240000-0x7e</key>
+				<key>0xf700-0x240000-0x7e-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -5537,7 +5575,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>[1;3A</string>
 				</dict>
-				<key>0xf701-0x240000-0x7d</key>
+				<key>0xf701-0x240000-0x7d-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -5557,7 +5595,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>[1;3B</string>
 				</dict>
-				<key>0xf702-0x240000-0x7b</key>
+				<key>0xf702-0x240000-0x7b-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -5577,7 +5615,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>0x1b 0x62</string>
 				</dict>
-				<key>0xf703-0x240000-0x7c</key>
+				<key>0xf703-0x240000-0x7c-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -6056,6 +6094,8 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 			<true/>
 			<key>Dynamic Profile Filename</key>
 			<string>/Users/ome/.dotfiles/iterm/profiles/visor.json</string>
+			<key>Enable Progress Bars</key>
+			<false/>
 			<key>Enable Triggers in Interactive Apps</key>
 			<false/>
 			<key>Flashing Bell</key>
@@ -6144,7 +6184,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>9</string>
 				</dict>
-				<key>0xf700-0x240000-0x7e</key>
+				<key>0xf700-0x240000-0x7e-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -6164,7 +6204,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>[1;3A</string>
 				</dict>
-				<key>0xf701-0x240000-0x7d</key>
+				<key>0xf701-0x240000-0x7d-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -6184,7 +6224,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>[1;3B</string>
 				</dict>
-				<key>0xf702-0x240000-0x7b</key>
+				<key>0xf702-0x240000-0x7b-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -6204,7 +6244,7 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 					<key>Text</key>
 					<string>0x1b 0x62</string>
 				</dict>
-				<key>0xf703-0x240000-0x7c</key>
+				<key>0xf703-0x240000-0x7c-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>10</integer>
@@ -6495,6 +6535,8 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 	<true/>
 	<key>QuitWhenAllWindowsClosed</key>
 	<false/>
+	<key>RemoveAddTabButton</key>
+	<true/>
 	<key>RightCommand</key>
 	<integer>8</integer>
 	<key>RightOption</key>
@@ -6523,6 +6565,8 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 	<false/>
 	<key>StatusBarPosition</key>
 	<integer>0</integer>
+	<key>StretchTabsToFillBar</key>
+	<true/>
 	<key>SwitchPaneModifier</key>
 	<integer>4</integer>
 	<key>SwitchTabModifier</key>
@@ -6532,9 +6576,9 @@ Broadcast Input.Broadcast Input to All Panes in All Tabs</string>
 	<key>TabStyle</key>
 	<integer>1</integer>
 	<key>TabStyleWithAutomaticOption</key>
-	<integer>1</integer>
+	<integer>5</integer>
 	<key>TabViewType</key>
-	<integer>0</integer>
+	<integer>1</integer>
 	<key>TabsHaveCloseButton</key>
 	<true/>
 	<key>ThreeFingerEmulates</key>
